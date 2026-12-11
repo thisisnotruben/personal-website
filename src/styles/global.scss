@@ -1,13 +1,13 @@
 @import './animation.css';
-@import './breadcrumb.css';
-@import './card.css';
+@import './breadcrumb.scss';
+@import './card.scss';
 @import './codeBlock.css';
-@import './headerFooter.css';
+@import './headerFooter.scss';
 @import './map.css';
-@import './imageCarousel.css';
-@import './projectEntry.css';
+@import './imageCarousel.scss';
+@import './projectEntry.scss';
 @import './resume.css';
-@import './table.css';
+@import './table.scss';
 @import './tableCard.css';
 @import 'photoswipe/dist/photoswipe.css';
 
@@ -49,11 +49,11 @@ main {
 #page-title {
     display: flex;
     flex-direction: column;
-}
 
-#page-title>div {
-    display: flex;
-    justify-content: space-between;
+    &>div {
+        display: flex;
+        justify-content: space-between;
+    }
 }
 
 .link-icon {
@@ -72,16 +72,16 @@ li+li {
     overflow: hidden;
     width: 100%;
     padding-top: 75%;
-}
 
-.responsive-iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
+    .responsive-iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+    }
 }
 
 @media only screen and (max-width: 600px) and (orientation: portrait) {
@@ -107,19 +107,18 @@ li+li {
     .project-entries {
         flex-direction: column;
         align-items: center;
-    }
 
-    .project-entries .card {
-        width: 80%;
+        .card {
+            width: 80%;
+        }
     }
 
     .card-table {
         display: flex;
-    }
 
-    .card-table .card,
-    .card-table table {
-        width: 100%;
-        float: none !important;
+        .card, table {
+            width: 100%;
+            float: none !important;
+        }
     }
 }

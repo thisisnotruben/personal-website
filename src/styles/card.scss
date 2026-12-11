@@ -5,19 +5,19 @@
     margin: var(--body-padding);
     float: right;
     width: 33%;
-}
 
-.card figure {
-    padding: 0;
-    margin: 0;
-}
+    figure {
+        padding: 0;
+        margin: 0;
+    }
 
-.card figcaption {
-    font-style: italic;
-    font-size: small;
-    text-align: center;
-}
+    figcaption {
+        font-style: italic;
+        font-size: small;
+        text-align: center;
+    }
 
-.card img {
-    width: 100%;
+    img {
+        width: 100%;
+    }
 }
