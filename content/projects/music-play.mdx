@@ -12,11 +12,11 @@ published_date: 2026-06-12T00:18:09.280Z
   float="right"
   entry={[
     {
-      key: "Playable link:",
+      key: "Demo link:",
       value: {
         isLink: true,
-        text: "Github",
-        link: "https://github.com/thisisnotruben/music_play"
+        text: "music-play-demo.rarlog.me",
+        link: "https://music-play-demo.rarlog.me"
       }
     },
     {
@@ -24,54 +24,23 @@ published_date: 2026-06-12T00:18:09.280Z
       value: {
         text: "Github",
         isLink: true,
-        link: "https://github.com/thisisnotruben/music_play"
+        link: "https://github.com/thisisnotruben/music-play"
       }
     }
   ]}
 />
 
-A Spotify clone I made to up-skill myself in technologies that I found interesting and is fully [runnable](https://github.com/thisisnotruben/music_play). The targeted technologies to up-skill myself in are:
+* [Online demo](https://music-play-demo.rarlog.me) 
+* [Use locally](https://github.com/thisisnotruben/music-play)
 
-* Object storage with [Garage](https://garagehq.deuxfleurs.fr/) (AWS S3 compatible API)
-* Search services with [Apache Solr](https://solr.apache.org/)
-* Building a frontend with [Vue Js](https://vuejs.org/) & [Tailwind Css](https://tailwindcss.com/) + [Daisy UI](https://daisyui.com/)\\
-* Utilize OpenAPI for [client-side code generation](https://openapi-generator.tech/) of API spec
-* Harnessing [Docker](https://www.docker.com/) since there many services at play
+*Wasn't designed for mobile so UX is bad for mobile, if you're using mobile switch to ‘desktop mode’.*
 
-This project took about two months to complete and I would state that it has increased my knowledge base. I included here screenshots of the the frontend with a flow diagram to demonstrate usage.
+A Spotify clone I made to up-skill myself in technologies that I found interesting and is fully runnable through either the local docker compose file or the online demo link. Uses [Jamendo](https://developer.jamendo.com) for music, artwork and metadata.
 
-All song metadata is stored in a database (PostgreSQL) with accompanying binary data of album covers, audio data, etc. in object storage. Search capabilities in the frontend for songs and albums is handled by Apache Solr. These capabilities are routed through a Java Spring-boot backend to handle these types of requests, minus those for object storage. I used Docker to tie everything together, from pulling all services and building images in the form of docker-compose.
+Used to learn how to:
 
-### What I learned
-
-The power of knowing the tool for the job and how to integrate that for a project. Examples of that is harnessing Apache Solr and Garage (Object Storage), with this project I came to know how to setup those servers, read the docs to know how interact with those servers, and know that the functionalities that I wanted to implement were solved through these platforms.
-
-The OpenAPI specification isn’t just for human reading but also for code generation for client API’s to interact with your server. Annotating my REST controllers with detail led to automatic OpenAPI json file generation, which in turn led me to use a code generator to generate the interface for the client side. This drastically reduced the effort to write boilerplate interfaces that were constantly changing.
-
-Java Spring-boot is pretty powerful and has many libraries to integrate with for validation, JDBC connections, and object storage clients.
-
-### Running the application
-
-You need to have Docker installed to run this application.
-
-Simply copy/paste with command to terminal:
-
-<CodeBlock
-  code="git clone https://github.com/thisisnotruben/music_play; \
-  docker compose up -d; \
-  xdg-open http://localhost:8443;"
-  language="bash"
-/>
-
-Login to http\://localhost:8443 with:
-
-* username: admin
-* password: admin123
-
-### Still left needed to implement
-
-Currently as of June 11 2026 I find this as a good release, however there are some features lacking:
-
-* Server side validation for form data
-
-<ImgCarouselBlock idSet={["9029c60d-ca19-48b2-8b68-47cc4dcde68a", "edd65545-9af9-4c90-b280-90f3b006c264", "a6cc32e5-13b6-4f61-9ddb-96f100adf239", "b3314109-d6a8-4de2-ab59-0ebfc78fd6da", "af74fe29-f4db-410f-a122-a7e032fc4846", "3c1f840d-a195-452f-ac3f-9244de5f3c81"]} />
+* Play with state management in the frontend with[ VueJs](https://vuejs.org) and pinia.
+* Use of of OAuth/OIDC with [Keycloak](https://www.keycloak.org) for security in tandem with [Spring](https://spring.io/projects/spring-boot) Security for delegating authorization, to well the authorization server.
+* How to index data for use of search bar capabilities with [Apache Solr](https://solr.apache.org) which uses Apache Lucene.
+* Check out how to use object storage with [Garage](https://garagehq.deuxfleurs.fr) for the uploading images capability.
+* Relied on annotations within Spring to generate OpenAPI specs thus to make clients with those. Checked out Java JDBC drop in and swap capabilities; currently using H2 DB, but can be swapped out for any other DB.
